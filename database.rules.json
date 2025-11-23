@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "enquiries": {
+      ".write": "auth == null",
+      ".read": "auth != null",
+      "$enquiryId": {
+        ".validate": "newData.hasChildren(['fullName', 'phone', 'email', 'serviceType', 'movingFrom', 'movingTo', 'timestamp']) && 
+                      newData.child('fullName').isString() && 
+                      newData.child('phone').isString() && 
+                      newData.child('email').isString() && 
+                      newData.child('serviceType').isString() && 
+                      newData.child('timestamp').isString()"
+      }
+    }
+  }
+}
